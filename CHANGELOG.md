@@ -11,7 +11,7 @@ The theme on the conventions every Nera theme shares, and on the current majors 
 -   **BREAKING**: the object that holds the theme's internal helpers is `neraTheme` (was `themeStack`), the name every Nera theme uses. It is not part of the contract, but a layout or partial your site copied from the theme and that calls `themeStack.…` fails the build until it says `neraTheme.…` (see Migration).
 -   **BREAKING**: the stylesheet's own custom properties carry the theme's prefix `--stack-`: `--bg`, `--surface`, `--text`, `--ink`, `--muted`, `--accent`, `--accent-text`, `--border`, `--focus`, `--night`, `--night-2`, `--night-line`, `--night-text`, `--night-muted`, `--highlight`, `--paper`, `--blue`, `--mint`, `--sky`, `--salmon`, `--font-body`, `--font-heading`, `--font-mono`, `--base`, `--measure`, `--width`, `--radius`, `--space` and `--gutter` are now `--stack-bg`, `--stack-surface`, … `--stack-gutter`. They are internal, but a site's `custom.css` that read or set one of them (for example `color: var(--accent)`) no longer reaches the theme's value until it uses the new name (see Migration). They can no longer collide with a site's own properties of the same name. The public `--theme-*` tokens are unchanged.
 -   **BREAKING**: the optional peers are `@nera-static/plugin-search` `^3.0.0` (was `^2.4.0`), `@nera-static/plugin-social-media-links` `^3.0.0` (was `^2.3.0`) and `@nera-static/plugin-code-blocks` `^2.0.0` (was `^1.2.1`). Their markup and classes are the same as before, so the theme styles them unchanged; a site still on an older major of one of them gets a peer conflict from npm until it updates that plugin.
--   `pageLang(page)` trims the page's and the site's `lang` and falls back to `en`, and `<html lang>` is now `pageLang({ meta })`: the page's trimmed `lang`, else the site's, else `en`, as before for every site that sets a `lang`. A page in a site without any `lang` used to get `undefined` from `pageLang`; it now counts as English in the home and archive lists and the language switch.
+-   `pageLang(page)` trims the page's and the site's `lang` and falls back to `en`, and `<html lang>` is now `pageLang({ meta })`: the page's trimmed `lang`, else the site's, else `en`, as before for every site that sets a `lang`. A page in a site without any `lang` used to get `undefined` from `pageLang`; it now counts as English, and such a site sees it: the home and archive lists and the language switch count its pages as English; dates are formatted in English instead of the build machine's locale (`19. November 2026` becomes `November 19, 2026`, the archive's `19. Nov.` becomes `Nov 19`); the brand link points to the English home page (`/index.html`) instead of `/`; and the footer's legal links and the home's "Read more" link to the author now render where `footer_links` or `author.href` give a `{ en: … }` map (a plain path rendered before too).
 -   The README's "Search" section follows plugin-search 3.0.0: `npx nera-search` publishes the template only, and the `scripts-extra.pug` override loads `/_nera/search.js`, where every build puts the plugin's script.
 -   The token defaults `color.surface` and `color.accent_text` are written `#fff` (were `#ffffff`): the same colour, so the page looks the same. Two rules of the narrow-screen block that repeated a selector are merged, with the same declarations.
 -   `CHANGELOG.md` is in the package.
@@ -37,13 +37,17 @@ The theme on the conventions every Nera theme shares, and on the current majors 
 2.  Search your own CSS for the theme's old property names and add the prefix:
 
     ```bash
-    grep -rnE 'var\(--(bg|surface|text|ink|muted|accent|accent-text|border|focus|night|night-2|night-line|night-text|night-muted|highlight|paper|blue|mint|sky|salmon|font-body|font-heading|font-mono|base|measure|width|radius|space|gutter)[,)]' theme/assets
+    grep -rnE -- '--(bg|surface|text|ink|muted|accent|accent-text|border|focus|night|night-2|night-line|night-text|night-muted|highlight|paper|blue|mint|sky|salmon|font-body|font-heading|font-mono|base|measure|width|radius|space|gutter)([^a-z0-9-]|$)' theme/assets
     ```
+
+    It finds both a property your CSS reads and one it sets:
 
     ```css
     /* before */
+    :root { --accent: #006400; }
     .note { border-color: var(--accent); }
     /* after */
+    :root { --stack-accent: #006400; }
     .note { border-color: var(--stack-accent); }
     ```
 
