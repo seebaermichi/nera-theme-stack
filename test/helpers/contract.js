@@ -232,7 +232,7 @@ export const PLUGIN_CLASSES = {
         ],
     },
     '@nera-static/plugin-code-blocks': {
-        range: '^1.2.1',
+        range: '^2.0.0',
         classes: ['nera-code', 'nera-code-scope', 'nera-code__bar', 'nera-code__title', 'nera-code__pre', 'hljs-addition', 'hljs-deletion'],
     },
     '@nera-static/plugin-images': {
@@ -244,7 +244,7 @@ export const PLUGIN_CLASSES = {
         classes: ['nav', 'nav--list', 'nav__item', 'nav__link', 'nav__link--active', 'nav__link--active-path'],
     },
     '@nera-static/plugin-social-media-links': {
-        range: '^2.3.0',
+        range: '^3.0.0',
         classes: [
             'social-media-links',
             'social-media-links__list',
@@ -255,7 +255,7 @@ export const PLUGIN_CLASSES = {
         ],
     },
     '@nera-static/plugin-search': {
-        range: '^2.4.0',
+        range: '^3.0.0',
         // search__title is not styled: the fixture's search page brings its
         // own page header and sets show_title: false.
         classes: ['search', 'search__input', 'search__results', 'search__item', 'search__link', 'search__description', 'search__highlight', 'search__empty'],

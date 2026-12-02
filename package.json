@@ -42,24 +42,24 @@
         "generator": ">=4.15.0"
     },
     "peerDependencies": {
-        "@nera-static/plugin-code-blocks": "^1.2.1",
+        "@nera-static/plugin-code-blocks": "^2.0.0",
         "@nera-static/plugin-images": "^1.0.3",
         "@nera-static/plugin-navigation": "^3.1.0",
         "@nera-static/plugin-page-pagination": "^2.4.0",
-        "@nera-static/plugin-search": "^2.4.0",
-        "@nera-static/plugin-social-media-links": "^2.3.0",
+        "@nera-static/plugin-search": "^3.0.0",
+        "@nera-static/plugin-social-media-links": "^3.0.0",
         "@nera-static/plugin-tags": "^3.4.1"
     },
     "devDependencies": {
         "@nera-static/nera": "^1.31.0",
-        "@nera-static/plugin-code-blocks": "^1.2.1",
+        "@nera-static/plugin-code-blocks": "^2.0.0",
         "@nera-static/plugin-feed": "^1.0.3",
         "@nera-static/plugin-images": "^1.0.3",
-        "@nera-static/plugin-link-attributes": "^2.1.1",
+        "@nera-static/plugin-link-attributes": "^3.0.0",
         "@nera-static/plugin-navigation": "^3.1.0",
         "@nera-static/plugin-page-pagination": "^2.4.0",
-        "@nera-static/plugin-search": "^2.4.0",
-        "@nera-static/plugin-social-media-links": "^2.3.0",
+        "@nera-static/plugin-search": "^3.0.0",
+        "@nera-static/plugin-social-media-links": "^3.0.0",
         "@nera-static/plugin-tags": "^3.4.1",
         "@nera-static/stan": "^1.3.0",
         "@nera-static/test-utils": "^1.1.0",
@@ -94,8 +94,10 @@
             "css/custom-property-pattern": "temporary: a later commit renames the unprefixed internal custom properties to --stack-*",
             "nera/test-helpers": "temporary: a later commit moves the tests onto @nera-static/test-utils",
             "@stylistic/max-len": "temporary: a later commit rewrites the long test lines",
-            "no-control-regex": "temporary: a later commit drops the ANSI stripping in test/build.test.js",
-            "pug/quotes": "temporary: the vendored plugin views are republished from the current plugin releases in the next commit"
-        }
+            "no-control-regex": "temporary: a later commit drops the ANSI stripping in test/build.test.js"
+        },
+        "ignores": [
+            "test/site/theme/views/vendor/"
+        ]
     }
 }

@@ -5,14 +5,14 @@
     "type": "module",
     "description": "The acceptance site of @nera-static/theme-stack (ROADMAP-themes §S15). The plugins are listed here only so core discovers them; they are installed as devDependencies of the repo root.",
     "dependencies": {
-        "@nera-static/plugin-code-blocks": "^1.2.1",
+        "@nera-static/plugin-code-blocks": "^2.0.0",
         "@nera-static/plugin-feed": "^1.0.3",
         "@nera-static/plugin-images": "^1.0.3",
-        "@nera-static/plugin-link-attributes": "^2.1.1",
+        "@nera-static/plugin-link-attributes": "^3.0.0",
         "@nera-static/plugin-navigation": "^3.1.0",
         "@nera-static/plugin-page-pagination": "^2.4.0",
-        "@nera-static/plugin-search": "^2.4.0",
-        "@nera-static/plugin-social-media-links": "^2.3.0",
+        "@nera-static/plugin-search": "^3.0.0",
+        "@nera-static/plugin-social-media-links": "^3.0.0",
         "@nera-static/plugin-tags": "^3.4.1"
     }
 }
