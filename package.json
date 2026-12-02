@@ -90,9 +90,6 @@
         }
     },
     "nera-stan": {
-        "skip": {
-            "css/custom-property-pattern": "temporary: a later commit renames the unprefixed internal custom properties to --stack-*"
-        },
         "ignores": [
             "test/site/theme/views/vendor/"
         ]

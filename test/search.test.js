@@ -87,25 +87,25 @@ describe('The search page', () => {
 
 describe('The search page looks like Stack', () => {
     it('sets the search block in the measure, left-aligned with the page header, like a page body', () => {
-        expect(rule(css, '.site-main > .search')).toMatch(/padding-inline: var\(--gutter\)/)
-        expect(rule(css, '.site-main > .search')).toMatch(/max-width: calc\(var\(--measure\) \+ 2 \* var\(--gutter\)\)/)
+        expect(rule(css, '.site-main > .search')).toMatch(/padding-inline: var\(--stack-gutter\)/)
+        expect(rule(css, '.site-main > .search')).toMatch(/max-width: calc\(var\(--stack-measure\) \+ 2 \* var\(--stack-gutter\)\)/)
     })
 
     it('draws the input full width, from the tokens, with a visible focus', () => {
         const input = rule(css, '.search__input')
         expect(input).toMatch(/width: 100%/)
-        expect(input).toMatch(/background: var\(--surface\)/)
-        expect(input).toMatch(/border: 2px solid var\(--ink\)/)
-        expect(input).toMatch(/border-radius: var\(--radius\)/)
+        expect(input).toMatch(/background: var\(--stack-surface\)/)
+        expect(input).toMatch(/border: 2px solid var\(--stack-ink\)/)
+        expect(input).toMatch(/border-radius: var\(--stack-radius\)/)
         expect(input).not.toMatch(/outline: (none|0)/)
-        expect(rule(css, '.search__input:focus-visible')).toMatch(/outline: 3px solid var\(--focus\)/)
+        expect(rule(css, '.search__input:focus-visible')).toMatch(/outline: 3px solid var\(--stack-focus\)/)
     })
 
     it('renders no box while the results list is empty, before typing and without a match', () => {
         expect(rule(css, '.search__results:empty')).toMatch(/display: none/)
         // the list's rules and margin live only on the list, which the :empty
         // rule hides; the block around it draws nothing of its own
-        expect(rule(css, '.search__results')).toMatch(/border-block: 2px solid var\(--ink\)/)
+        expect(rule(css, '.search__results')).toMatch(/border-block: 2px solid var\(--stack-ink\)/)
         for (const selector of ['.search', '.site-main > .search']) {
             const box = /border|background|padding-block|margin-block|(^|[^-])(padding|height):/
             expect(rule(css, selector), selector).not.toMatch(box)
@@ -114,14 +114,14 @@ describe('The search page looks like Stack', () => {
 
     it('marks a match with the text colour on the highlight token, also inside the muted description', () => {
         const highlight = rule(css, '.search__highlight')
-        expect(highlight).toMatch(/background: var\(--highlight\)/)
-        expect(highlight).toMatch(/(^|[^-])color: var\(--text\)/)
-        expect(rule(css, '.search__description')).toMatch(/color: var\(--muted\)/)
+        expect(highlight).toMatch(/background: var\(--stack-highlight\)/)
+        expect(highlight).toMatch(/(^|[^-])color: var\(--stack-text\)/)
+        expect(rule(css, '.search__description')).toMatch(/color: var\(--stack-muted\)/)
     })
 
     it('shows the "no results" message in muted text on the page background, and nothing while it is hidden or empty', () => {
         const empty = rule(css, '.search__empty')
-        expect(empty).toMatch(/(^|[^-])color: var\(--muted\)/)
+        expect(empty).toMatch(/(^|[^-])color: var\(--stack-muted\)/)
         // no background of its own, so its pair is muted on bg, which
         // contrast.test.js pins (§S13); no box that would draw while hidden
         expect(empty).not.toMatch(/background|border|padding/)

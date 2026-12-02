@@ -13,7 +13,7 @@ const builds = inject('builds')
 const SEARCH_PAGES = new Set(['search.html', path.join('de', 'suche.html')])
 
 describe('Every built page', () => {
-    for (const name of ['default', 'overrides', 'noplugins', 'sub']) {
+    for (const name of ['default', 'overrides', 'noplugins', 'sub', 'lang']) {
         it(`${name}: has no <script> but on the search pages, one <h1>, one main#main and the skip link first`, () => {
             for (const { file, html } of pages(builds[name].public)) {
                 expect(countTags(html, 'script'), file).toBe(SEARCH_PAGES.has(file) ? 1 : 0)

@@ -1,4 +1,4 @@
-//- The front page (ROADMAP-themes Revision R4, Stack): the hero (title,
+//- The front page: the hero (title,
 //- lead, a button to `archive_href`, the page body on the right — the
 //- starter's `bash` fence, rendered by plugin-code-blocks as the terminal
 //- card), the tag-cloud seam as a band, the newest post as a wide card, the
@@ -19,20 +19,20 @@ block main
                 .home-hero__aside.nera-code-scope
                     != content
     include ../partials/tag-cloud.pug
-    if themeStack.homePosts(pageLang({ meta })).length
+    if neraTheme.homePosts(pageLang({ meta })).length
         section.post-list
             h2.post-list__title= t('Latest post')
             ol.post-list__items
-                each item, position in themeStack.homePosts(pageLang({ meta })).slice(0, 1)
+                each item, position in neraTheme.homePosts(pageLang({ meta })).slice(0, 1)
                     - const featured = true
                     include ../partials/post-card.pug
-    if themeStack.homePosts(pageLang({ meta })).length > 1
+    if neraTheme.homePosts(pageLang({ meta })).length > 1
         section.post-list
             h2.post-list__title= t('Recent posts')
             if meta.archive_href
                 a.post-list__more(href=meta.archive_href)= t('All posts')
             ol.post-list__items
-                each item, index in themeStack.homePosts(pageLang({ meta })).slice(1)
+                each item, index in neraTheme.homePosts(pageLang({ meta })).slice(1)
                     - const position = index + 1
                     - const featured = false
                     include ../partials/post-card.pug
