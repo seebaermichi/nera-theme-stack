@@ -8,9 +8,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, inject, it } from 'vitest'
-import { ROOT } from './helpers/site.js'
-import { CODE_MAPPING } from './helpers/contract.js'
-import { attr, countTags, elementByClass, page, pages, stripTags, tags } from './helpers/html.js'
+import { attr, countTags, elementByClass, page, pages, stripTags, tags } from '@nera-static/test-utils'
+import { CODE_MAPPING } from './contract.js'
+import { ROOT } from './variants.js'
 
 const builds = inject('builds')
 const pub = builds.default.public
@@ -31,7 +31,8 @@ describe('Starter fit: home', () => {
         expect(hero).toMatch(/<h1 class="home-hero__title">Laravel, AI, and the bugs in between\.<\/h1>/)
         expect(hero).toMatch(/<p class="home-hero__lead">Field notes/)
         expect(hero).toMatch(/<a class="button button--primary" href="\/archive\.html">All posts<\/a>/)
-        expect(hero).toMatch(/<div class="home-hero__aside nera-code-scope">\s*<div class="nera-code nera-code--shell">/)
+        expect(hero).toMatch(new RegExp(/<div class="home-hero__aside nera-code-scope">\s*/.source
+            + /<div class="nera-code nera-code--shell">/.source))
     })
 
     for (const [lang, home, first, rest] of [
@@ -60,7 +61,9 @@ describe('Starter fit: home', () => {
 
     it('shows a type cover with the first tag on every card without a picture, colours following the position', () => {
         const [latest, recent] = sections(page(pub, 'index.html'), 'post-list')
-        const covers = [...(latest + recent).matchAll(/<div class="post-card__cover post-card__cover--(\w+)" aria-hidden="true"><span>([^<]*)<\/span>/g)]
+        const cover = new RegExp(/<div class="post-card__cover post-card__cover--(\w+)" aria-hidden="true">/.source
+            + /<span>([^<]*)<\/span>/.source, 'g')
+        const covers = [...(latest + recent).matchAll(cover)]
             .map((m) => [m[1], m[2]])
         expect(covers).toEqual([
             ['night', 'AI &amp; LLMs'],
@@ -87,7 +90,8 @@ describe('Starter fit: home', () => {
 
     it('shows the featured series: label, name, Read more to part one, the parts in order', () => {
         const series = elementByClass(page(pub, 'index.html'), 'section', 'home-series')
-        expect(series).toMatch(/<p>Series<\/p>\s*<h2>RAG from scratch in Laravel<\/h2>\s*<a class="button" href="\/posts\/chunking\.html">Read more<\/a>/)
+        expect(series).toMatch(new RegExp(/<p>Series<\/p>\s*<h2>RAG from scratch in Laravel<\/h2>\s*/.source
+            + /<a class="button" href="\/posts\/chunking\.html">Read more<\/a>/.source))
         expect(tags(series, 'a').slice(1).map((a) => attr(a, 'href'))).toEqual([
             '/posts/chunking.html',
             '/posts/pgvector-embeddings.html',
@@ -134,7 +138,8 @@ describe('Starter fit: post', () => {
         expect(header).toContain('<p class="post__series">Series: Chat that feels instant · Part 2</p>')
         expect(header).toMatch(/<h1 class="post__title">Streaming LLM responses with Laravel Reverb<\/h1>/)
         expect(header).toMatch(/<p class="post__lead">Polling made/)
-        expect(header).toMatch(/<span class="post-author__mark" aria-hidden="true">JB<\/span><span class="post__author post-author__name">Jonas Brandt<\/span>/)
+        expect(header).toMatch(new RegExp(/<span class="post-author__mark" aria-hidden="true">JB<\/span>/.source
+            + /<span class="post__author post-author__name">Jonas Brandt<\/span>/.source))
         expect(header).toMatch(/Published <time class="post__date" datetime="2026-11-19">November 19, 2026<\/time>/)
         expect(header).toMatch(/Updated <time class="post__updated" datetime="2026-11-21">November 21, 2026<\/time>/)
     })
@@ -157,7 +162,8 @@ describe('Starter fit: post', () => {
         expect(series).toContain('<h2 class="post-series__title">Chat that feels instant</h2>')
         const items = series.split('<li ').slice(1)
         expect(items.length).toBe(3)
-        expect(items[1]).toMatch(/^class="post-series__item post-series__item--current"><span>02<\/span><a href="\/posts\/streaming-reverb\.html" aria-current="page">/)
+        expect(items[1]).toMatch(new RegExp(/^class="post-series__item post-series__item--current">/.source
+            + /<span>02<\/span><a href="\/posts\/streaming-reverb\.html" aria-current="page">/.source))
         expect(items[0]).toMatch(/^class="post-series__item"><span>01<\/span><a href="\/posts\/chat-feels-slow\.html">/)
         expect(items[2]).toContain('/posts/optimistic-ui.html')
         expect(page(pub, 'de/posts/streaming-reverb.html')).toContain('<h2 class="post-series__title">Chat, der sich sofort anfühlt</h2>')
@@ -173,7 +179,8 @@ describe('Starter fit: post', () => {
     it('renders a picture through post-media, and no media element for a post without one', () => {
         const media = elementByClass(page(pub, 'posts/horizon-dashboards.html'), 'div', 'post__media')
         expect(media).toMatch(/<img class="post__image" [^>]*alt="Four bar charts[^>]*loading="eager"/)
-        for (const { file, html: built } of pages(pub).filter(({ file }) => /posts\//.test(file) && !/horizon/.test(file))) {
+        const posts = pages(pub).filter(({ file }) => /posts\//.test(file) && !/horizon/.test(file))
+        for (const { file, html: built } of posts) {
             expect(built, file).not.toContain('post__media')
         }
         expect(html).not.toContain('post-facts__note')
@@ -222,7 +229,8 @@ describe('Starter fit: post', () => {
     it('puts code blocks of plugin-code-blocks inside .nera-code-scope; diff lines carry hljs-addition / -deletion', () => {
         const body = elementByClass(html, 'div', 'post__body')
         expect(html).toContain('<div class="post__body nera-code-scope">')
-        expect(body).toMatch(/<div class="nera-code">\s*<div class="nera-code__bar"[^>]*><span class="nera-code__title"><b>app\/Events\/TokenReceived\.php<\/b>/)
+        expect(body).toMatch(new RegExp(/<div class="nera-code">\s*<div class="nera-code__bar"[^>]*>/.source
+            + /<span class="nera-code__title"><b>app\/Events\/TokenReceived\.php<\/b>/.source))
         expect(body).toMatch(/<span class="hljs-addition">/)
         expect(body).toMatch(/<span class="hljs-deletion">/)
         // blockquote = the note box, table = the benchmark table
@@ -248,7 +256,8 @@ describe('Starter fit: post', () => {
 
     it('links the feed through the feed-link seam', () => {
         expect(html).toMatch(/<link rel="alternate" type="application\/atom\+xml" href="\/feed\.xml"/)
-        expect(page(pub, 'de/index.html')).toMatch(/<link rel="alternate" type="application\/atom\+xml" href="\/de\/feed\.xml"/)
+        expect(page(pub, 'de/index.html')).toMatch(new RegExp(/<link rel="alternate" type="application/.source
+            + /\/atom\+xml" href="\/de\/feed\.xml"/.source))
     })
 })
 
@@ -274,7 +283,8 @@ describe('Starter fit: archive, tag page, default page', () => {
             const items = page(pub, archive).split('<li class="post-archive__item">').slice(1).map((li) => li.split('</li>')[0])
             expect(items.length, archive).toBeGreaterThan(0)
             for (const item of items) {
-                expect(item, archive).toMatch(/^\s*<time datetime="\d{4}-\d{2}-\d{2}">[^<]+<\/time>\s*<a href="[^"]+">[^<]+<\/a>\s*$/)
+                expect(item, archive).toMatch(new RegExp(/^\s*<time datetime="\d{4}-\d{2}-\d{2}">/.source
+                    + /[^<]+<\/time>\s*<a href="[^"]+">[^<]+<\/a>\s*$/.source))
             }
         }
         // the picture post is in the archive too, still without a picture
@@ -300,7 +310,8 @@ describe('Starter fit: archive, tag page, default page', () => {
     it('renders a default page as header and body, nothing beside them', () => {
         const html = page(pub, 'about.html')
         const main = /<main[^>]*>([\s\S]*)<\/main>/.exec(html)[1]
-        expect(main).toMatch(/^\s*<header class="page__header">\s*<h1 class="page__title">About<\/h1>\s*<p class="page__lead">Who writes tinker\.log/)
+        expect(main).toMatch(new RegExp(/^\s*<header class="page__header">\s*/.source
+            + /<h1 class="page__title">About<\/h1>\s*<p class="page__lead">Who writes tinker\.log/.source))
         expect(main.replace(/<header class="page__header">[\s\S]*?<\/header>/, '')).toMatch(/^\s*<div class="page__body">[\s\S]*<\/div>\s*$/)
         expect(main).not.toMatch(/<aside/)
     })

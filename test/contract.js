@@ -1,5 +1,7 @@
-// The theme's contract as ROADMAP-themes.md states it (§S2, §S4, §S10–§S13
-// with the Revision of 2026-11-23), in one place for the tests.
+// The theme's contract: what a site may rely on, and the shared contract of
+// the four blog themes. Renaming or removing any of it is a breaking
+// release. The suite tests (contract, coupling, plugin-classes) and the
+// theme's own tests read it.
 
 export const VIEWS = [
     'layouts/layout.pug',
@@ -201,6 +203,10 @@ export const WITHDRAWN_CLASSES = ['callout', 'duo', 'bw', 'post-nav', 'post-card
 
 export const PUBLIC_CLASSES = [...SHELL_CLASSES, ...BLOG_CLASSES, ...STACK_CLASSES]
 
+// The plugin data a view must never read (it reaches a page through a seam
+// the site fills).
+export const PLUGIN_DATA = ['tagLinks', 'tagCloud', 'taggedPages', 'pagePagination', 'images', 'socialMediaLinks', 'feeds', 'nav']
+
 // The plugins Stack styles, with the peer floors (§S11.1, Revision R5).
 export const PLUGIN_CLASSES = {
     '@nera-static/plugin-tags': {
@@ -262,6 +268,20 @@ export const PLUGIN_CLASSES = {
     },
 }
 
+// The peers, in the order of PLUGIN_CLASSES.
+export const PLUGINS = Object.keys(PLUGIN_CLASSES)
+
+// Classes plugin-navigation builds at render time, matched by the source
+// that builds them.
+export const COMPUTED = {
+    nav: /navBlock = \(app\.nav && app\.nav\.navClass\) \|\| 'nav'/,
+    'nav--list': /`\$\{navBlock\}--list`/,
+    'nav__item': /`\$\{navBlock\}__item`/,
+    'nav__link': /`\$\{navBlock\}__link`/,
+    'nav__link--active': /'nav__link--active'/,
+    'nav__link--active-path': /'nav__link--active-path'/,
+}
+
 // plugin-code-blocks' custom properties on .nera-code: the tokens of the
 // dark code panels (§S13: "dark panels for code").
 export const CODE_MAPPING = {
@@ -277,4 +297,40 @@ export const OTHER_HEADING_FONTS = {
     blog: 'system-ui, -apple-system, \'Segoe UI\', Roboto, \'Helvetica Neue\', Arial, sans-serif',
     ansitz: 'Instrument Serif',
     umwege: 'Fraunces',
+}
+
+// The options of contractSuite (@nera-static/test-utils/theme).
+export const CONTRACT = {
+    views: VIEWS,
+    seams: SEAMS,
+    // tag-overview renders a plugin-free default list of the tag's posts
+    filledSeams: ['partials/tag-overview.pug'],
+    withdrawnSeams: WITHDRAWN_SEAMS,
+    pageTypes: PAGE_TYPES.map((type) => `pages/${type}.pug`),
+    blocks: BLOCKS,
+    helpers: HELPERS,
+    globals: ['themeStack'],
+    keys: THEME_KEYS,
+    tokens: TOKENS,
+    values: {
+        'label': 'Stack',
+        'extra_css': [],
+        'footer_links': [],
+        'blog': { post_layouts: ['pages/post.pug'], home_posts: 6, featured_series: '', highlight_tag: '' },
+        'author': { name: '', bio: '', href: '' },
+        'tokens.color': TOKEN_DEFAULTS.color,
+        'tokens.size': TOKEN_DEFAULTS.size,
+        // every font token names the webfont first, then a system fallback
+        'tokens.font.heading': /^'Bricolage Grotesque', .*sans-serif$/,
+        'tokens.font.body': /^'Inter', .*sans-serif$/,
+        'tokens.font.mono': /^'JetBrains Mono', .*monospace$/,
+    },
+    tKeys: T_KEYS,
+    classes: PUBLIC_CLASSES,
+    // the cover tones: `post-card__cover--${tone}` over the list in helpers.pug
+    computedClasses: Object.fromEntries(COMPUTED_CLASSES
+        .map((name) => [name, ['post-card__cover--${', `'${name.split('--')[1]}'`]])),
+    absentClasses: WITHDRAWN_CLASSES,
+    pluginData: PLUGIN_DATA,
+    contentOutputOnly: true,
 }

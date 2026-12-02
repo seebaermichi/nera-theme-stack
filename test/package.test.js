@@ -3,8 +3,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { describe, expect, it } from 'vitest'
-import { PLUGINS, ROOT, SITE } from './helpers/site.js'
-import { PLUGIN_CLASSES } from './helpers/contract.js'
+import { PLUGINS, PLUGIN_CLASSES } from './contract.js'
+import { ROOT, SITE } from './variants.js'
 
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf-8'))
 
@@ -31,7 +31,8 @@ describe('Package', () => {
             expect(file.endsWith('.js')).toBe(false)
             // §S15: under assets/ only the stylesheet, the fonts and their licences
             if (file.startsWith('assets/')) {
-                expect(file).toMatch(/^assets\/(css\/theme\.css|fonts\/stack\/[a-z0-9-]+\.woff2|fonts\/stack\/OFL-[a-z0-9-]+\.txt)$/)
+                const font = /^assets\/fonts\/stack\/([a-z0-9-]+\.woff2|OFL-[a-z0-9-]+\.txt)$/
+                expect(file === 'assets/css/theme.css' || font.test(file), file).toBe(true)
             }
         }
         for (const family of ['bricolage-grotesque', 'inter', 'jetbrains-mono']) {

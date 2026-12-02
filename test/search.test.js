@@ -6,8 +6,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, inject, it } from 'vitest'
-import { ROOT } from './helpers/site.js'
-import { attr, elementByClass, page, tags } from './helpers/html.js'
+import { attr, elementByClass, page, tags } from '@nera-static/test-utils'
+import { ROOT } from './variants.js'
 
 const builds = inject('builds')
 const PAGES = [
@@ -107,7 +107,8 @@ describe('The search page looks like Stack', () => {
         // rule hides; the block around it draws nothing of its own
         expect(rule(css, '.search__results')).toMatch(/border-block: 2px solid var\(--ink\)/)
         for (const selector of ['.search', '.site-main > .search']) {
-            expect(rule(css, selector), selector).not.toMatch(/border|background|padding-block|margin-block|(^|[^-])(padding|height):/)
+            const box = /border|background|padding-block|margin-block|(^|[^-])(padding|height):/
+            expect(rule(css, selector), selector).not.toMatch(box)
         }
     })
 

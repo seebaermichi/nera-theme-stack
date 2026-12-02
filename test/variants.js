@@ -1,0 +1,74 @@
+// The fixture variants the global setup builds once per run, and the values
+// the tests read back from them.
+import fs from 'node:fs'
+import path from 'node:path'
+import { loadYaml, writeFiles } from '@nera-static/test-utils'
+import { appendYaml } from '@nera-static/test-utils/theme'
+
+export const ROOT = path.resolve(import.meta.dirname, '..')
+export const SITE = path.join(ROOT, 'test', 'site')
+
+export const OVERRIDE = { token: 'color.accent', value: '#006400' }
+
+// A site token the theme does not define, with a value that would close the rule.
+export const INJECTED = { token: 'color.injected', value: 'red}body{display:none' }
+
+// What the fixture's footer-extra override prints.
+export const MARKER = '<!-- fixture: footer-extra override-->'
+
+export const BASE_PATH = '/sub'
+
+// `extra_css` of the overrides variant: one same-origin entry, then every
+// form that points at another host or is not root-absolute.
+export const EXTRA_CSS = [
+    '/_nera/code-blocks.css',
+    'https://example.org/x.css',
+    '//example.org/y.css',
+    '/\\example.org/z.css',
+    '/\t/example.org/t.css',
+    '/\r/example.org/r.css',
+    '/\n/example.org/n.css',
+    'css/relative.css',
+]
+
+export const VARIANTS = {
+    // The fixture as committed.
+    default: null,
+    // Tokens: a changed accent and a site token with `}`; same origin only:
+    // `extra_css` entries pointing at other hosts; a shorter home list. JSON
+    // is YAML, and it writes the tab, CR and LF of EXTRA_CSS as escapes.
+    overrides: (site) => writeFiles(site, {
+        'config/theme.yaml': `${JSON.stringify({
+            tokens: { color: { accent: OVERRIDE.value, injected: INJECTED.value } },
+            extra_css: EXTRA_CSS,
+            blog: { home_posts: 2 },
+            footer_links: loadYaml(path.join(SITE, 'config', 'theme.yaml')).footer_links,
+        }, null, 4)}\n`,
+    }),
+    // Without plugins: no plugin dependency, no vendor copies, no seam
+    // overrides (every seam at the theme's default), and no search page,
+    // whose page type includes plugin-search's template.
+    noplugins: (site) => {
+        const pkgFile = path.join(site, 'package.json')
+        const pkg = JSON.parse(fs.readFileSync(pkgFile, 'utf-8'))
+        delete pkg.dependencies
+        writeFiles(site, {
+            'package.json': `${JSON.stringify(pkg, null, 4)}\n`,
+            'pages/search.md': null,
+            'pages/de/suche.md': null,
+        })
+        for (const dir of ['vendor', 'partials', 'pages']) {
+            fs.rmSync(path.join(site, 'theme', 'views', dir), { recursive: true, force: true })
+        }
+    },
+    // Every post on the home, so a card with a picture is in the list.
+    allposts: (site) => {
+        const file = path.join(site, 'config', 'theme.yaml')
+        fs.writeFileSync(file, fs.readFileSync(file, 'utf-8').replace('blog:\n', 'blog:\n    home_posts: 20\n'))
+    },
+    // Subdirectory deploy.
+    sub: (site) => appendYaml(site, 'app.yaml', `base_path: ${BASE_PATH}`),
+    // Two translations entries but pages in one language only (what
+    // `nera new --lang` leaves behind): no other language to link.
+    onelang: (site) => fs.rmSync(path.join(site, 'pages', 'de'), { recursive: true, force: true }),
+}

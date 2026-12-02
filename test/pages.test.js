@@ -4,8 +4,8 @@
 // in the package.
 import path from 'node:path'
 import { describe, expect, inject, it } from 'vitest'
-import { ROOT } from './helpers/site.js'
-import { attr, countTags, listFiles, page, pages, tags } from './helpers/html.js'
+import { attr, countTags, listFiles, page, pages, tags } from '@nera-static/test-utils'
+import { ROOT } from './variants.js'
 
 const builds = inject('builds')
 // The fixture loads plugin-search's script on its search pages, through the
