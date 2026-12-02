@@ -27,7 +27,7 @@
 }
 
 @font-face {
-    font-family: 'Inter';
+    font-family: Inter;
     font-style: normal;
     font-display: swap;
     font-weight: 100 900;
@@ -36,7 +36,7 @@
 }
 
 @font-face {
-    font-family: 'Inter';
+    font-family: Inter;
     font-style: normal;
     font-display: swap;
     font-weight: 100 900;
@@ -45,7 +45,7 @@
 }
 
 @font-face {
-    font-family: 'Inter';
+    font-family: Inter;
     font-style: italic;
     font-display: swap;
     font-weight: 100 900;
@@ -54,7 +54,7 @@
 }
 
 @font-face {
-    font-family: 'Inter';
+    font-family: Inter;
     font-style: italic;
     font-display: swap;
     font-weight: 100 900;
@@ -84,11 +84,11 @@
    colours of the look that are not tokens. */
 :root {
     --bg: var(--theme-color-bg, #f4f5f7);
-    --surface: var(--theme-color-surface, #ffffff);
+    --surface: var(--theme-color-surface, #fff);
     --text: var(--theme-color-text, #101319);
     --muted: var(--theme-color-muted, #555d6b);
     --accent: var(--theme-color-accent, #d02408);
-    --accent-text: var(--theme-color-accent-text, #ffffff);
+    --accent-text: var(--theme-color-accent-text, #fff);
     --border: var(--theme-color-border, #d9dde4);
     --focus: var(--theme-color-focus, #1d4fe0);
     --night: var(--theme-color-night, #12151c);
@@ -103,7 +103,6 @@
     --width: var(--theme-size-width, 73rem);
     --radius: var(--theme-size-radius, 0);
     --space: var(--theme-size-space, 1.5rem);
-
     --ink: var(--text);
     --night-2: #1b202a;
     --night-line: #2c3340;
@@ -362,6 +361,7 @@ span.lang-switch__link {
 
 .home-hero__aside .nera-code {
     --nera-code-margin: 0;
+
     box-shadow: none;
     margin: 0;
 }
@@ -393,7 +393,7 @@ span.lang-switch__link {
     overflow-x: auto;
     padding: 6px max(var(--gutter), calc((100% - var(--width)) / 2));
     background: var(--ink);
-    color: #ffffff;
+    color: #fff;
     scrollbar-color: var(--night-muted) var(--ink);
     scrollbar-width: thin;
 }
@@ -574,7 +574,7 @@ span.lang-switch__link {
 
 .post-card__cover--blue {
     background: var(--blue);
-    color: #ffffff;
+    color: #fff;
 }
 
 .post-card__cover--mint {
@@ -1651,13 +1651,11 @@ a[target='_blank']::after {
 
     .home-series {
         gap: 28px;
-    }
-
-    .home-series {
         padding: 28px 22px;
     }
 
     .home-about {
+        grid-template-columns: minmax(0, 1fr);
         padding: 24px;
     }
 
@@ -1667,10 +1665,6 @@ a[target='_blank']::after {
 
     .home-series li {
         grid-template-columns: 36px minmax(0, 1fr);
-    }
-
-    .home-about {
-        grid-template-columns: minmax(0, 1fr);
     }
 
     .site-header__nav {

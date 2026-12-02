@@ -2,7 +2,7 @@
 // script (but the fixture's own search pages, test/search.test.js), the right
 // <html lang>, one <h1>, one main#main, a skip link first; and no JavaScript
 // in the package.
-import path from 'path'
+import path from 'node:path'
 import { describe, expect, inject, it } from 'vitest'
 import { ROOT } from './helpers/site.js'
 import { attr, countTags, listFiles, page, pages, tags } from './helpers/html.js'

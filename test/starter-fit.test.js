@@ -5,8 +5,8 @@
 // prev/next of plugin-page-pagination; a post without a picture renders no
 // empty media element; a code block uses the --nera-code-* mapping and a card
 // without a picture shows a cover.
-import fs from 'fs'
-import path from 'path'
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, inject, it } from 'vitest'
 import { ROOT } from './helpers/site.js'
 import { CODE_MAPPING } from './helpers/contract.js'

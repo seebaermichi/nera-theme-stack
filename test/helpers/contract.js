@@ -51,11 +51,11 @@ export const TOKENS = {
 export const TOKEN_DEFAULTS = {
     color: {
         bg: '#f4f5f7',
-        surface: '#ffffff',
+        surface: '#fff',
         text: '#101319',
         muted: '#555d6b',
         accent: '#d02408',
-        accent_text: '#ffffff',
+        accent_text: '#fff',
         border: '#d9dde4',
         focus: '#1d4fe0',
         night: '#12151c',

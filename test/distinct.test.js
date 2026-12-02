@@ -2,7 +2,7 @@
 // `tokens.font.heading` defaults differ from each other and from theme-blog's.
 // Ansitz and Umwege are not built yet; their heading families are those of
 // §S11.2.
-import path from 'path'
+import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ROOT, loadYaml } from './helpers/site.js'
 import { OTHER_HEADING_FONTS } from './helpers/contract.js'
