@@ -1,6 +1,6 @@
 {
     "name": "@nera-static/theme-stack",
-    "version": "3.0.0",
+    "version": "3.0.1",
     "description": "Nera blog theme for developers: code-first posts, series and type-only covers — presentation only.",
     "type": "module",
     "exports": {
@@ -55,7 +55,7 @@
         "@nera-static/plugin-code-blocks": "^2.0.0",
         "@nera-static/plugin-feed": "^1.0.3",
         "@nera-static/plugin-images": "^1.0.3",
-        "@nera-static/plugin-link-attributes": "^3.0.0",
+        "@nera-static/plugin-link-attributes": "^3.2.0",
         "@nera-static/plugin-navigation": "^3.1.0",
         "@nera-static/plugin-page-pagination": "^2.4.0",
         "@nera-static/plugin-search": "^3.0.0",
