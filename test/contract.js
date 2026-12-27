@@ -207,7 +207,7 @@ export const PUBLIC_CLASSES = [...SHELL_CLASSES, ...BLOG_CLASSES, ...STACK_CLASS
 // the site fills).
 export const PLUGIN_DATA = ['tagLinks', 'tagCloud', 'taggedPages', 'pagePagination', 'images', 'socialMediaLinks', 'feeds', 'nav']
 
-// The plugins Stack styles, with the peer floors (§S11.1, Revision R5).
+// The peers whose classes Stack styles, with their floors (§S11.1, Revision R5).
 export const PLUGIN_CLASSES = {
     '@nera-static/plugin-tags': {
         range: '^3.4.1',
@@ -265,6 +265,17 @@ export const PLUGIN_CLASSES = {
         // search__title is not styled: the fixture's search page brings its
         // own page header and sets show_title: false.
         classes: ['search', 'search__input', 'search__results', 'search__item', 'search__link', 'search__description', 'search__highlight', 'search__empty'],
+    },
+}
+
+// Plugins whose classes the theme styles without declaring them as peers.
+// plugin-link-attributes: the rule only keeps the new-tab arrow out of a
+// link's name, and an optional peer ^3.2.0 would make npm refuse the theme
+// (ERESOLVE) in a site that still has an older version.
+export const NON_PEER_PLUGIN_CLASSES = {
+    '@nera-static/plugin-link-attributes': {
+        range: '^3.2.0',
+        classes: ['nera-new-tab-hint'],
     },
 }
 
