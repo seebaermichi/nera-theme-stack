@@ -242,7 +242,7 @@ export const PLUGIN_CLASSES = {
         classes: ['nera-code', 'nera-code-scope', 'nera-code__bar', 'nera-code__title', 'nera-code__pre', 'hljs-addition', 'hljs-deletion'],
     },
     '@nera-static/plugin-images': {
-        range: '^1.0.3',
+        range: '^1.1.1',
         classes: ['nera-image', 'nera-image__caption'],
     },
     '@nera-static/plugin-navigation': {

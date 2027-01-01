@@ -408,7 +408,7 @@ The plugin classes the theme styles; the plugins in the table are optional peer 
 | `@nera-static/plugin-tags` | `^3.4.1` | `tag-cloud`, `tag-cloud__item`, `tag-links`, `tag-links__item`, `tag-overview` and its elements (`__header`, `__title`, `__image`, `__content`, `__item`, `__item-title`, `__item-date`, `__item-description`, `__item-link`) |
 | `@nera-static/plugin-page-pagination` | `^2.4.0` | `page-pagination`, `page-pagination__link`, `page-pagination__link--previous`, `page-pagination__link--next` |
 | `@nera-static/plugin-code-blocks` | `^2.0.0` | `nera-code`, `nera-code-scope`, `nera-code__bar`, `nera-code__title`, `nera-code__pre`, `hljs-addition`, `hljs-deletion` |
-| `@nera-static/plugin-images` | `^1.0.3` | `nera-image`, `nera-image__caption` |
+| `@nera-static/plugin-images` | `^1.1.1` | `nera-image`, `nera-image__caption` |
 | `@nera-static/plugin-navigation` | `^3.1.0` | `nav`, `nav--list`, `nav__item`, `nav__link`, `nav__link--active`, `nav__link--active-path` — only inside `.site-header__nav` |
 | `@nera-static/plugin-search` | `^3.0.0` | `search`, `search__input`, `search__results`, `search__item`, `search__link`, `search__description`, `search__highlight`, `search__empty` (not `search__title`: the page brings its own `<h1>`) |
 | `@nera-static/plugin-social-media-links` | `^3.0.0` | `social-media-links` and its elements — only inside `.site-footer` |
